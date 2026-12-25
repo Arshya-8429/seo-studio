@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "انتشار از استودیوی سئو",
+  "version": "1.0.0",
+  "description": "بازبینی و ارسال یک نوشته با مجوز حساب فعلی در پنل سازگار",
+  "content_scripts": [
+    {
+      "matches": [],
+      "js": [
+        "publisher.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
