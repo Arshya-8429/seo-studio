@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استودیوی سئو</title><link rel="stylesheet" href="/studio.css"><link rel="stylesheet" href="/rc6.css"><link rel="stylesheet" href="/growth.css"><script defer src="/rc6-rules.js"></script><script defer src="/rc6-ui.js"></script><script defer src="/growth.js"></script><script defer src="/studio.js"></script></head>
+<body>
+<div id="locked" class="welcome"><h2>استودیوی سئو</h2><p id="entry">در حال اتصال به برنامهٔ محلی…</p></div>
+<div class="shell" hidden id="shell">
+<aside>
+ <div class="brand"><svg viewBox="0 0 42 42" fill="none" stroke="currentColor" stroke-width="3.3" aria-hidden="true"><circle cx="18" cy="18" r="13"/><path d="M28 28L38 38M10 22L17 15L21 19L27 12"/></svg><div>استودیوی سئو<small>SEO STUDIO</small></div></div>
+ <nav id="nav" aria-label="بخش‌های برنامه">
+ <button data-tab="desk">نمای کلی</button><button data-tab="growth">رشد و تولید محتوا</button><button data-tab="strategy">استراتژی RC6</button><button data-tab="scan">بررسی صفحه</button><button data-tab="crawl">خزش سایت</button><button data-tab="google">سرچ کنسول</button><button data-tab="keywords">کلمات و کارهای روزانه</button><button data-tab="wordpress">وردپرس و تصاویر</button><button data-tab="schema">ساخت اسکیما</button><button data-tab="tools">وضعیت ۱۲ ابزار</button>
+ </nav>
+ <div class="sidefoot"><a href="/api/guide" target="_blank" rel="noopener">راهنمای فارسی سئو ↗</a><button id="shut">خروج و توقف سرویس‌ها</button></div>
+</aside>
+<main>
+<header><div><div class="over">مدیریت سایت‌ها</div><h1 id="heading">نمای کلی</h1></div><div class="online">اجرای محلی</div></header>
+<div class="target box"><label for="target">صفحهٔ مورد بررسی</label><div class="line"><input id="target" type="url" dir="ltr" spellcheck="false" list="sites" aria-label="نشانی کامل صفحه"><datalist id="sites"></datalist><button class="primary run" data-scan="all">بررسی کامل</button></div><div class="row sites" id="shortcuts"></div></div>
+<div id="activity" hidden role="status"></div>
+<div id="err" hidden role="alert"></div>
+<section id="desk">
+ <div class="row spread"><h2>آخرین بررسی این صفحه</h2><span id="when"></span></div>
+ <div id="recent"></div>
+ <button class="rc-launch" data-jump="growth"><span class="rc-mark">↗</span><span><b>رشد و تولید محتوا</b><small>پایش روزانه، تحقیق کلمات، تحلیل رقبا و پیش‌نویس مقاله</small></span><strong>مشاهدهٔ فرصت‌ها ←</strong></button>
+ <button class="rc-launch" data-jump="strategy"><span class="rc-mark" dir="ltr">RC6</span><span><b>برنامهٔ ۹۰روزهٔ سئو</b><small>انتخاب فرصت‌ها، تخصیص ظرفیت و سنجش بازده همین سایت</small></span><strong>ورود به برنامه ←</strong></button>
+ <h2>اقدام‌های سریع</h2>
+ <div class="trio quick">
+ <button data-jump="scan"><b>تحلیل صفحه و سرعت</b><span>عنوان، نشانی اصلی، لینک‌ها و تجربهٔ موبایل</span></button>
+ <button data-jump="google"><b>تحلیل جست‌وجو</b><span>گزارش عبارت‌ها، نرخ کلیک و میانگین جایگاه</span></button>
+ <button data-jump="wordpress"><b>ویرایش و بهینه‌سازی</b><span>دو وردپرس محلی و ابزار تبدیل تصویر</span></button>
+ </div>
+ <div class="row spread"><h2>تاریخچهٔ بررسی‌ها</h2><button class="plain" id="refresh">تازه‌سازی</button></div>
+ <div class="box table" id="history"></div>
+</section>
+<section hidden id="growth" aria-label="رشد و تولید محتوا"></section>
+<section hidden id="strategy">
+ <div id="rc-files" class="box rc-files">
+  <div><h2>برنامهٔ ۹۰روزهٔ سئو</h2><small id="rc-origin"></small></div>
+  <div class="row"><a class="rc-read" href="/api/rc6/read" target="_blank" rel="noopener">مطالعهٔ سند ↗</a>
+  <a href="/api/rc6/file?type=md" download>سند Markdown</a><a href="/api/rc6/file?type=xlsx" download>کاربرگ اکسل</a><a href="/api/rc6/file?type=zip" download>بستهٔ کامل ZIP</a></div>
+ </div>
+ <div id="rc-panel"></div>
+</section>
+<section hidden id="scan">
+ <div class="box controls"><h2>انتخاب نوع بررسی</h2>
+ <div class="row"><button class="run" data-scan="quick">صفحه و پیوندها</button><button class="run" data-scan="lighthouse">فقط Lighthouse CI</button><button id="silo">باز کردن با افزونهٔ Silo ↗</button></div>
+ <p>بررسی کامل، صفحه را در نمای موبایل باز می‌کند، حداکثر ۳۵ پیوند داخلی بدون پارامتر را می‌آزماید و یک گزارش Lighthouse می‌سازد. روی سایت‌های مجاز استفاده کنید. در مرورگر جداگانه، Silo از منوی افزونه‌ها باز می‌شود.</p>
+ </div><div id="analysis" class="space"></div>
+ <details class="box"><summary>اندازه‌گیری کاربران واقعی با Web Vitals</summary><p>برای اندازه‌گیری در سایت خودتان فایل کتابخانه را در مسیر انتخابی سایت قرار دهید. نمونهٔ زیر نتایج واقعی هر بازدید را در کنسول همان صفحه نشان می‌دهد. برای گزارش جمعی، ارسال رویداد را به سامانهٔ آمار خودتان متصل کنید.</p><a href="/api/metrics-script">دریافت کتابخانهٔ نصب‌شده</a>
+ <pre>&lt;script src="/web-vitals.iife.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+for (const name of ['onLCP','onCLS','onINP']) {
+  webVitals[name](({name, value}) =&gt; console.log(name, value));
+}
+&lt;/script&gt;</pre></details>
+</section>
+<section hidden id="crawl">
+ <div class="box"><h2>خزش با SEOnaut</h2>
+ <p>برای خزش کامل، دامنه را به فهرست اضافه کنید و از داخل SEOnaut گزینهٔ شروع خزش را بزنید. نتیجهٔ آخرین خزش هر پروژه در این بخش هم نمایش داده می‌شود.</p>
+ <div class="row"><button class="primary" data-open="seonaut">ورود به SEOnaut ↗</button><button id="add-crawl">افزودن دامنهٔ بالا</button><button id="reload-crawl">خواندن وضعیت</button></div>
+ <div class="table space" id="projects"></div></div>
+</section>
+<section hidden id="google">
+ <div class="box"><div class="row spread"><h2>اتصال به حساب گوگل</h2><span id="g-status" class="tag"></span></div>
+ <p>گزارش زنده به مجوز گوگل برای همان سایت نیاز دارد. فایل JSON دسکتاپ OAuth یا حساب سرویس مجاز را از روی دستگاه انتخاب کنید. فایل در پوشهٔ خصوصی همین برنامه ذخیره می‌شود. در اولین درخواست OAuth، گوگل برای تأیید ورود باز می‌شود.</p>
+ <div class="row"><label class="file">انتخاب فایل اتصال<input type="file" id="credential" accept=".json"></label><button data-gsc="list_properties">اتصال و دریافت سایت‌ها</button><a href="https://search.google.com/search-console" target="_blank" rel="noopener">ورود به سرچ کنسول ↗</a></div>
+ <details open><summary>خدمات MCP سرچ کنسول</summary>
+ <label for="gtool">فرمان خواندنی</label><select id="gtool"></select>
+ <label for="gargs">ورودی فرمان با فرمت JSON</label><textarea id="gargs" dir="ltr" rows="5"></textarea>
+ <div class="row"><button id="gcall" class="primary">اجرای فرمان</button><button data-gsc="get_capabilities">آزمون بدون حساب</button></div>
+ <pre id="gresult" hidden></pre></details></div>
+ <div class="box space"><h2>ورود گزارش جست‌وجو</h2><p>از گزارش Performance گوگل خروجی CSV بگیرید. فایل Queries.csv را برای دامنهٔ بالای صفحه انتخاب کنید. عنوان ستون‌ها باید شامل عبارت، کلیک، نمایش و جایگاه باشند.</p>
+ <label for="range">بازهٔ گزارش</label><div class="line"><input id="range" placeholder="مثلاً ۱ تا ۲۸ آذر ۱۴۰۵"><label class="file">ورود CSV<input type="file" id="csv" accept=".csv,text/csv"></label></div>
+ <label for="imports">گزارش ذخیره‌شده</label><select id="imports"></select><div id="gtable"></div></div>
+</section>
+<section hidden id="keywords">
+ <div class="box"><h2>ثبت تغییر و نتیجه</h2>
+ <p>ورودی‌ها مربوط به صفحهٔ بالای این پنجره‌اند. برای مقایسه، عبارت، کشور، دستگاه و طول دوره را ثابت نگه دارید. دادهٔ ناموجود را خالی بگذارید.</p>
+ <form id="record">
+ <div class="pair"><div><label for="query">عبارت دقیق</label><input id="query" list="queries" placeholder="مثلاً راهنمای خرید" required maxlength="200"><datalist id="queries"></datalist></div>
+ <div><label for="market">بازار یا شهر</label><input id="market" value="ایران"></div></div>
+ <div class="trio"><div><label for="device">دستگاه</label><select id="device"><option>موبایل</option><option>دسکتاپ</option><option>همه</option></select></div><div><label for="period">طول بازه</label><select id="period"><option value="28">۲۸ روز</option><option value="7">۷ روز</option></select></div><div><label for="last">آخرین روز کامل داده‌ها</label><input type="date" id="last"></div></div>
+ <div class="quad" id="numfields"></div><p id="rate"></p><div id="trend" aria-live="polite"></div>
+ <label for="note">تغییر امروز و موعد ارزیابی</label><textarea rows="3" id="note"></textarea>
+ <div class="pair checks"><label><input type="checkbox">دسترسی و ایندکس را دیدم</label><label><input type="checkbox">صفحهٔ نمایش‌گرفته را بررسی کردم</label><label><input type="checkbox">نیاز کاربر و لینک‌های داخلی را بررسی کردم</label><label><input type="checkbox">مسیر خرید یا تماس را آزمایش کردم</label></div>
+ <div class="row"><button type="submit" class="primary">ذخیره در پروژه</button><button type="button" data-rc-to="needs">ارزیابی عبارت در RC6 ←</button></div></form></div>
+ <div class="row spread"><h2>سوابق همین صفحه</h2><button id="export">خروجی CSV</button></div><div class="box table" id="recents"></div>
+</section>
+<section hidden id="wordpress">
+ <div class="callout">این دو کارگاه روی رایانهٔ شما هستند. تغییرات آن‌ها روی سایت اصلی منتشر نمی‌شوند. Rank Math و Yoast هر کدام در وردپرس جدا فعال‌اند.</div>
+ <div class="pair">
+ <article class="box"><h2>کارگاه Rank Math</h2><p>تحلیل صفحه، تنظیمات متا، نقشهٔ سایت و دادهٔ ساختاریافته.</p><div class="row"><button class="primary" data-open="rank">Rank Math ↗</button><button data-open="kit">Site Kit ↗</button><button data-open="rankHome">پیشخوان ↗</button></div>
+ <small>اتصال اولیهٔ Site Kit به سایت عمومی و تأیید حساب نیاز دارد. دامنهٔ محلی از سمت گوگل قابل مشاهده نیست.</small></article>
+ <article class="box"><h2>کارگاه Yoast</h2><p>ویرایش محتوای آزمایشی، تنظیم توضیحات، مدیریت انتقال و ثبت خطاهای ۴۰۴.</p><div class="row"><button class="primary" data-open="yoast">Yoast SEO ↗</button><button data-open="redirect">Redirection ↗</button><button data-open="yoastHome">پیشخوان ↗</button></div></article></div>
+ <div class="box space"><h2>ارسال پیش‌نویس به ویرایشگر محلی</h2><label for="profile">کارگاه</label><select id="profile"><option value="rank">Rank Math</option><option value="yoast">Yoast</option></select>
+ <label for="article-title">عنوان نوشته</label><input id="article-title" maxlength="220"><label for="article-text">متن نوشته</label><textarea rows="6" id="article-text"></textarea>
+ <div class="row"><button id="draft" class="primary">ایجاد پیش‌نویس محلی</button><span id="draft-result"></span></div></div>
+ <div class="box space"><h2>تبدیل تصویر با Modern Image Formats</h2>
+ <p>تصویر PNG یا JPEG حداکثر ۹ مگابایتی را وارد کتابخانهٔ محلی کنید. نسخه‌های ساخته‌شده با توجه به اندازه و پشتیبانی سرور نمایش داده می‌شوند.</p>
+ <div class="row"><label class="file">انتخاب تصویر<input id="photo" type="file" accept="image/jpeg,image/png"></label><button data-open="images">تنظیمات رسانه ↗</button><button data-open="library">کتابخانه ↗</button></div>
+ <div id="sizes" class="table"></div></div>
+</section>
+<section hidden id="schema">
+ <article class="box"><h2>تولید دادهٔ ساختاریافته با Next SEO</h2><p>نوع را انتخاب و اطلاعات نمونه را با داده‌های واقعی و قابل مشاهدهٔ صفحه جایگزین کنید. پیش از انتشار، خروجی را با محتوای صفحه تطبیق دهید.</p>
+ <label for="kind">نوع ساختار</label><select id="kind" dir="ltr"></select>
+ <label for="config">ویژگی‌ها با فرمت JSON</label><textarea rows="10" id="config" dir="ltr"></textarea>
+ <div class="row"><button class="primary" id="generate">ساخت JSON-LD</button><button id="copy-schema">کپی کد</button><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">آزمون گوگل ↗</a></div>
+ <label for="markup">کد قابل درج در صفحه</label><textarea readonly id="markup" rows="9" dir="ltr"></textarea>
+ </article>
+</section>
+<section hidden id="tools">
+ <div class="row spread"><h2 id="tool-count">وضعیت نصب</h2><button id="tool-update">بررسی مجدد</button></div>
+ <div class="box" id="services"></div><div id="toollist" class="pair space"></div>
+ <a href="/api/guide" target="_blank" rel="noopener">راهنمای فارسی استودیو ↗</a>
+</section>
+<footer>استودیوی سئو · گزارش‌ها و تنظیمات روی همین رایانه نگهداری می‌شوند.</footer>
+</main></div>
+</body></html>
